@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>One Question ❤️</title>
+  <style>
+    body {
+      height: 100vh;
+      margin: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(to bottom, #ffe6ee, #fff);
+      font-family: 'Poppins', sans-serif;
+      text-align: center;
+    }
+
+    .box {
+      background: white;
+      padding: 40px;
+      border-radius: 20px;
+      box-shadow: 0 12px 30px rgba(255, 79, 129, 0.25);
+      width: 320px;
+      height: 260px;      /* 👈 add this */
+      position: relative;
+    }
+
+
+    h1 {
+      color: #ff4f81;
+      margin-bottom: 30px;
+    }
+
+    .buttons {
+      position: relative;
+      height: 120px;
+    }
+
+    button {
+      padding: 12px 24px;
+      border: none;
+      border-radius: 30px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    #yesBtn {
+      background: #ff4f81;
+      color: white;
+    }
+
+    #noBtn {
+      background: #ccc;
+      color: #333;
+      position: absolute;
+      left: 180px;
+      top: 0;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="box">
+    <h1>First tell Do you love me? 💕 before you open this</h1>
+
+    <div class="buttons">
+      <button id="yesBtn" onclick="goNext()">Yes ❤️</button>
+      <button id="noBtn">No 🙄</button>
+    </div>
+  </div>
+
+<script>
+  const noBtn = document.getElementById("noBtn");
+  const box = document.querySelector(".box");
+
+  noBtn.addEventListener("mouseover", () => {
+    const maxX = box.clientWidth - noBtn.offsetWidth;
+    const maxY = box.clientHeight - noBtn.offsetHeight;
+
+    const randomX = Math.random() * maxX;
+    const randomY = Math.random() * maxY;
+
+    noBtn.style.left = randomX + "px";
+    noBtn.style.top = randomY + "px";
+  });
+
+  function goNext() {
+    window.location.href = "home.html"; // or index.html
+  }
+</script>
+
+
+</body>
+</html>

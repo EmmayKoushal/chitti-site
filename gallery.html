@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Our Memories 📸</title>
+  <link rel="stylesheet" href="style.css">
+
+  <style>
+    .slideshow {
+      max-width: 300px;
+      margin: auto;
+    }
+
+    .slideshow img {
+      width: 100%;
+      max-height: 350px;
+      object-fit: cover;
+      border-radius: 20px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+      opacity: 1;
+      transition: opacity 0.5s ease-in-out;
+    }
+
+    .caption {
+      margin-top: 15px;
+      font-size: 16px;
+      color: #555;
+      opacity: 1;
+      transition: opacity 0.5s ease-in-out;
+    }
+
+
+    .controls {
+      margin-top: 20px;
+    }
+  </style>
+</head>
+
+<audio id="bgMusic" loop>
+  <source src="love.mp3" type="audio/mpeg">
+</audio>
+
+<button id="musicBtn" onclick="toggleMusic()">🎵 Play Music</button>
+
+<script>
+  const music = document.getElementById("bgMusic");
+  const btn = document.getElementById("musicBtn");
+  let playing = false;
+
+  function toggleMusic() {
+    if (!playing) {
+      music.play();
+      btn.innerText = "⏸ Pause Music";
+    } else {
+      music.pause();
+      btn.innerText = "🎵 Play Music";
+    }
+    playing = !playing;
+  }
+</script>
+
+
+<body>
+
+<div class="container">
+  <h1>Our Memories 💞</h1>
+
+  <div class="slideshow">
+    <img id="slideImage" src="images/image1.jpeg">
+    <div class="caption" id="slideText">
+      This smile is my favorite.
+    </div>
+  </div>
+
+  <div class="controls">
+    <button onclick="prevSlide()">⬅ Previous</button>
+    <button onclick="nextSlide()">Next ➡</button>
+  </div>
+
+  <!-- <p style="margin-top:30px;">
+    Every memory here is a reason  
+    why I still choose you ❤️
+  </p> -->
+
+  <a href="home.html" class="btn">⬅ Back Home</a>
+</div>
+
+<script>
+  const slides = [
+    {
+      image: "images/image1.jpeg",
+      text: "This is your cutest pic."
+    },
+    {
+      image: "images/image2.jpeg",
+      text: "Actually this is your cutest pic"
+    },
+    {
+      image: "images/image3.jpeg",
+      text: "Sorry, this one is your cutest, by the way ise hi bachi bnke rhna mre pass, mra chitti"
+    },
+    {
+      image: "images/image4.jpeg",
+      text: "Ise hm bada hone k bad ghumi ghumi karenge"
+    },
+    {
+      image: "images/image5.jpeg",
+      text: "This is also your cutest😭"
+    },
+    {
+      image: "images/image6.jpeg",
+      text: "This is the best moment for me with you, because first time i made my dream come true and celebrating that with you is always specical and one time happening thing"
+    },
+    {
+      image: "images/image7.jpeg",
+      text: "My hardworking chitti kutti"
+    },
+    {
+      image: "images/image8.jpeg",
+      text: "I am feeling so proud coz i pulled off such a hottie"
+    },
+    {
+      image: "images/image10.jpeg",
+      text: "How can you be so beautiful in traditional also😭"
+    },
+    {
+      image: "images/image11.jpeg",
+      text: "Asusual slaying in every outfit😎"
+    },
+    {
+      image: "images/image12.jpeg",
+      text: "This is also so special for me, our life is so changed that one day we walked away from madhurai kitchen and this day we went into ibis without checking menu. these things happen more i promise"
+    },
+    {
+      image: "images/image13.jpeg",
+      text: "please dont look cute in atleast one pic😭"
+    },
+    {
+      image: "images/image14.jpeg",
+      text: "us in our own little world"
+    }
+  ];
+
+  let currentSlide = 0;
+  const img = document.getElementById("slideImage");
+  const caption = document.getElementById("slideText");
+
+  function showSlide(index) {
+    img.style.opacity = 0;
+    caption.style.opacity = 0;
+
+    setTimeout(() => {
+      img.src = slides[index].image;
+      caption.innerText = slides[index].text;
+
+      img.style.opacity = 1;
+      caption.style.opacity = 1;
+    }, 300);
+  }
+
+  function nextSlide() {
+    currentSlide = (currentSlide + 1) % slides.length;
+    showSlide(currentSlide);
+  }
+
+  function prevSlide() {
+    currentSlide = (currentSlide - 1 + slides.length) % slides.length;
+    showSlide(currentSlide);
+  }
+</script>
+
+
+</body>
+</html>

@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Open When… 💌</title>
+  <link rel="stylesheet" href="style.css">
+
+  <style>
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 20px;
+      margin-top: 30px;
+    }
+
+    .emotion-card {
+      background: white;
+      border-radius: 20px;
+      padding: 15px;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+      transition: transform 0.3s;
+    }
+
+    .emotion-card:hover {
+      transform: translateY(-6px);
+    }
+
+    .emotion-card img {
+      width: 100%;
+      height: 140px;
+      object-fit: cover;
+      border-radius: 15px;
+    }
+
+    .emotion-card p {
+      margin-top: 10px;
+      font-weight: 500;
+      color: #ff5d8f;
+    }
+
+    /* Popup */
+    .popup {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.5);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      backdrop-filter: blur(4px);
+    }
+
+    .popup-content {
+      background: white;
+      max-width: 500px;
+      padding: 30px;
+      border-radius: 20px;
+      text-align: center;
+      animation: fadeIn 0.3s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: scale(0.9); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    .popup-content img {
+      width: 100%;
+      max-height: 220px;
+      object-fit: cover;
+      border-radius: 15px;
+      margin: 15px 0;
+    }
+
+    .popup-content p {
+      white-space: pre-line;
+      margin-top: 10px;
+      font-size: 16px;
+      color: #555;
+    }
+
+    .close-btn {
+      margin-top: 20px;
+    }
+  </style>
+</head>
+
+<audio id="bgMusic" loop>
+  <source src="love.mp3" type="audio/mpeg">
+</audio>
+
+<button id="musicBtn" onclick="toggleMusic()">🎵 Play Music</button>
+
+<script>
+  const music = document.getElementById("bgMusic");
+  const btn = document.getElementById("musicBtn");
+  let playing = false;
+
+  function toggleMusic() {
+    if (!playing) {
+      music.play();
+      btn.innerText = "⏸ Pause Music";
+    } else {
+      music.pause();
+      btn.innerText = "🎵 Play Music";
+    }
+    playing = !playing;
+  }
+</script>
+
+
+<body>
+
+<div class="container">
+  <h1>Open this when… 💕</h1>
+  <p>These are little letters from my heart to yours 🫶</p>
+
+  <div class="cards">
+    <div class="emotion-card" onclick="openLetter('sad')">
+      <img src="images/sad.jpg">
+      <p>💔 When you’re sad</p>
+    </div>
+
+    <div class="emotion-card" onclick="openLetter('angry')">
+      <img src="images/angry.jpg">
+      <p>😡 When you’re angry</p>
+    </div>
+
+    <div class="emotion-card" onclick="openLetter('miss')">
+      <img src="images/miss.jpg">
+      <p>🥺 When you miss me</p>
+    </div>
+
+    <div class="emotion-card" onclick="openLetter('happy')">
+      <img src="images/happy.jpg">
+      <p>😊 When you’re happy</p>
+    </div>
+  </div>
+
+  <a href="home.html" class="btn">⬅ Back Home</a>
+</div>
+
+<!-- POPUP -->
+<div class="popup" id="popup">
+  <div class="popup-content">
+    <h2 id="popupTitle"></h2>
+    <img id="popupImage" src="">
+    <p id="popupText"></p>
+    <button class="btn close-btn" onclick="closePopup()">Close 💕</button>
+  </div>
+</div>
+
+<script>
+  function openLetter(type) {
+    const title = document.getElementById("popupTitle");
+    const text = document.getElementById("popupText");
+    const image = document.getElementById("popupImage");
+    const popup = document.getElementById("popup");
+
+    if (type === "sad") {
+      title.innerText = "When you’re sad 💔";
+      image.src = "images/sad-letter.jpg";
+      text.innerText =
+        "ale ale ale why my chitti is sad,\n\nYour kappu is here na. just tell me once, your kappu will remove all your sadness, kappu's shoulder is always there for you when your sad, dont worry my girl,everything will get alright";
+    }
+
+    if (type === "angry") {
+      title.innerText = "When you’re angry 😡";
+      image.src = "images/angry-letter.jpg";
+      text.innerText =
+        "You’re allowed to be angry at me.\nI might have done some stupid thing, but please forgive me, i am your kappu. we have crossed worse situations than this, no matter what situation is we love eachother, no angry can separate chitti and kappu❤️";
+    }
+
+    if (type === "miss") {
+      title.innerText = "When you miss me 🥺";
+      image.src = "images/miss-letter.jpg";
+      text.innerText =
+        "Close your eyes for a second.\nimagine me, i am always with you only (in your heart🤭). no distance can separate us";
+    }
+
+    if (type === "happy") {
+      title.innerText = "When you’re happy 😊";
+      image.src = "images/happy-letter.jpg";
+      text.innerText =
+        "Seeing you happy is my favorite thing.\nyour smile so pure, the most most most beatiful thing in you is your purest smile, so keep going, never loose this my chitti 💖";
+    }
+
+    popup.style.display = "flex";
+  }
+
+  function closePopup() {
+    document.getElementById("popup").style.display = "none";
+  }
+</script>
+
+</body>
+</html>

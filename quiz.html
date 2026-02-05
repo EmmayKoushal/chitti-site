@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Quiz Time 💗</title>
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(to bottom, #ffe6ee, #fff);
+      padding: 20px;
+    }
+
+    h1 {
+      text-align: center;
+      color: #ff4f81;
+      margin-bottom: 30px;
+    }
+
+    .quiz-card {
+      background: white;
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 25px;
+      box-shadow: 0 10px 25px rgba(255, 79, 129, 0.25);
+    }
+
+    .question {
+      font-size: 18px;
+      margin-bottom: 15px;
+      color: #333;
+    }
+
+    .options button {
+      display: block;
+      width: 100%;
+      margin: 8px 0;
+      padding: 12px;
+      border: none;
+      border-radius: 10px;
+      background: #ffe0ea;
+      cursor: pointer;
+      font-size: 15px;
+      transition: all 0.3s ease;
+    }
+
+    .options button:hover {
+      background: #ffb6cc;
+    }
+
+    .options button.disabled:hover {
+      background: #ccc;
+      cursor: not-allowed;
+    }
+
+    .result {
+      margin-top: 12px;
+      font-weight: bold;
+      color: #ff4f81;
+      min-height: 24px;
+    }
+  </style>
+</head>
+
+<audio id="bgMusic" loop>
+  <source src="love.mp3" type="audio/mpeg">
+</audio>
+
+<button id="musicBtn" onclick="toggleMusic()">🎵 Play Music</button>
+
+<script>
+  const music = document.getElementById("bgMusic");
+  const btn = document.getElementById("musicBtn");
+  let playing = false;
+
+  function toggleMusic() {
+    if (!playing) {
+      music.play();
+      btn.innerText = "⏸ Pause Music";
+    } else {
+      music.pause();
+      btn.innerText = "🎵 Play Music";
+    }
+    playing = !playing;
+  }
+</script>
+
+
+<body>
+
+<h1>Little Quiz About Us 💕</h1>
+
+<!-- QUESTION 1 -->
+<div class="quiz-card">
+  <div class="question">1. How much I love you?</div>
+  <div class="options">
+    <button onclick="answer(this, 'wrong1')">a. more</button>
+    <button onclick="answer(this, 'wrong1')">b. more more</button>
+    <button onclick="answer(this, 'wrong1')">c. more more more</button>
+    <button onclick="answer(this, 'correct1')">d. more more more moreeeee......</button>
+  </div>
+  <div class="result"></div>
+</div>
+
+<!-- QUESTION 2 -->
+<div class="quiz-card">
+  <div class="question">2. How much you love me?</div>
+  <div class="options">
+    <button onclick="answer(this, 'wrong2')">a. more</button>
+    <button onclick="answer(this, 'wrong2')">b. more more</button>
+    <button onclick="answer(this, 'wrong2')">c. more more more</button>
+    <button onclick="answer(this, 'correct2')">d. more more more more ......</button>
+  </div>
+  <div class="result"></div>
+</div>
+
+<!-- QUESTION 3 -->
+<div class="quiz-card">
+  <div class="question">3. Will you leave me?</div>
+  <div class="options">
+    <button onclick="answer(this, 'kill')">a. yes</button>
+    <button onclick="answer(this, 'kill')">b. maybe</button>
+    <button onclick="answer(this, 'correct3')">c. definitely not</button>
+  </div>
+  <div class="result"></div>
+</div>
+
+
+<script>
+  function answer(btn, type) {
+    const card = btn.closest('.quiz-card');
+    const result = card.querySelector('.result');
+
+    if (type === 'wrong1') {
+      result.innerText = "Is this what you understood me? 😒";
+    } 
+    else if (type === 'correct1') {
+      result.innerText = "Correct 💗 I love you sooo much 🥺";
+    } 
+    else if (type === 'wrong2') {
+      result.innerText = "Not enough 😤";
+    } 
+    else if (type === 'correct2') {
+      result.innerText = "Thank you baby 💕 Love you 😘";
+    } 
+    else if (type === 'kill') {
+      result.innerText = "I will kill you 🙂🔪";
+    } 
+    else if (type === 'correct3') {
+      result.innerText = "That’s my girl ❤️";
+    }
+  }
+</script>
+
+
+</body>
+</html>
